@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Petopia.API/Petopia.API.csproj" />
+  <Project Path="Petopia.BLL/Petopia.BLL.csproj" />
+  <Project Path="Petopia.DAL/Petopia.DAL.csproj" />
+</Solution>
