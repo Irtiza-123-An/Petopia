@@ -1,5 +1,4 @@
 using AutoMapper;
-
 namespace Petopia.BLL.Profiles;
 
 public class MappingProfile : Profile
