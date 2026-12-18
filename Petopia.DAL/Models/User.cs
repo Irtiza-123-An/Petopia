@@ -12,14 +12,14 @@ public class User
     [Required, MaxLength(120)]
     public string FullName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Email is required")]
-    [EmailAddress(ErrorMessage = "Invalid email format")]
-    [MaxLength(180)]
+    [Required, EmailAddress, MaxLength(180)]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Password is required")]
-    [MinLength(6, ErrorMessage = "Password must be at least 6 characters long")]
+    [Required]
     public string PasswordHash { get; set; } = string.Empty;
+
+    [MaxLength(30)]
+    public string? Phone { get; set; }
 
     [MaxLength(40)]
     public string Role { get; set; } = "Adopter";
