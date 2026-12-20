@@ -53,4 +53,28 @@ public class PetsController : ControllerBase
         await _db.SaveChangesAsync();
         return CreatedAtAction(nameof(GetById), new { id = pet.Id }, pet);
     }
+
+    [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin,ShelterManager")]
+    public async Task<IActionResult> Update(int id, [FromBody] Pet updatedPet)
+    {
+        var pet = await _db.Pets.FirstOrDefaultAsync(p => p.Id == id);
+        if (pet is null)
+            return NotFound();
+
+        var categoryExists = await _db.Categories.AnyAsync(c => c.Id == updatedPet.CategoryId);
+        if (!categoryExists)
+            return BadRequest(new { message = "Invalid CategoryId." });
+
+        pet.Name = updatedPet.Name;
+        pet.CategoryId = updatedPet.CategoryId;
+        pet.Age = updatedPet.Age;
+        pet.Breed = updatedPet.Breed;
+        pet.Gender = updatedPet.Gender;
+        pet.Status = updatedPet.Status;
+        pet.Description = updatedPet.Description;
+
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
 }
