@@ -22,6 +22,42 @@ namespace Petopia.DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Petopia.DAL.Models.AdoptionApplication", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ApplicantUserId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("PetId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("SubmittedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicantUserId");
+
+                    b.HasIndex("PetId");
+
+                    b.ToTable("AdoptionApplications");
+                });
+
             modelBuilder.Entity("Petopia.DAL.Models.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -77,6 +113,9 @@ namespace Petopia.DAL.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int?>("ShelterId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -86,7 +125,42 @@ namespace Petopia.DAL.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("ShelterId");
+
                     b.ToTable("pets");
+                });
+
+            modelBuilder.Entity("Petopia.DAL.Models.Shelter", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Shelters");
                 });
 
             modelBuilder.Entity("Petopia.DAL.Models.User", b =>
@@ -131,6 +205,25 @@ namespace Petopia.DAL.Migrations
                     b.ToTable("users");
                 });
 
+            modelBuilder.Entity("Petopia.DAL.Models.AdoptionApplication", b =>
+                {
+                    b.HasOne("Petopia.DAL.Models.User", "ApplicantUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicantUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Petopia.DAL.Models.Pet", "Pet")
+                        .WithMany()
+                        .HasForeignKey("PetId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ApplicantUser");
+
+                    b.Navigation("Pet");
+                });
+
             modelBuilder.Entity("Petopia.DAL.Models.Pet", b =>
                 {
                     b.HasOne("Petopia.DAL.Models.Category", "Category")
@@ -139,10 +232,19 @@ namespace Petopia.DAL.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Petopia.DAL.Models.Shelter", null)
+                        .WithMany("Pets")
+                        .HasForeignKey("ShelterId");
+
                     b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Petopia.DAL.Models.Category", b =>
+                {
+                    b.Navigation("Pets");
+                });
+
+            modelBuilder.Entity("Petopia.DAL.Models.Shelter", b =>
                 {
                     b.Navigation("Pets");
                 });
