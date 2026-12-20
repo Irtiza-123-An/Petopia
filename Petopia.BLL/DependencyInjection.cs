@@ -10,6 +10,8 @@ public static class DependencyInjection
     {
         services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
         services.AddScoped<AuthService>();
+        services.AddScoped<ShelterService>();
+        services.AddScoped<AdoptionService>();
 
         return services;
     }
