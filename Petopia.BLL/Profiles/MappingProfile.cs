@@ -27,5 +27,14 @@ public class MappingProfile : Profile
             .ForMember(d => d.CategoryName, o => o.MapFrom(p => p.Category.Name));
         CreateMap<CreatePetDto, Pet>();
         CreateMap<UpdatePetDto, Pet>();
+
+        // ---- Shelter ----
+        CreateMap<Shelter, ShelterResponseDto>();
+        CreateMap<CreateShelterDto, Shelter>();
+        CreateMap<UpdateShelterDto, Shelter>();
+
+        // ---- AdoptionApplication ----
+        CreateMap<AdoptionApplication, AdoptionResponseDto>();
+        CreateMap<CreateAdoptionDto, AdoptionApplication>();
     }
 }
